@@ -1,0 +1,15 @@
+// Comandos para subir a GitHub (ejecutar en orden):
+
+// 1. Agregar el repositorio remoto (reemplaza TU_USUARIO con tu usuario de GitHub)
+git remote add origin https://github.com/TU_USUARIO/algoritmos-planificacion-disco.git
+
+// 2. Cambiar el nombre de la rama principal
+git branch -M main
+
+// 3. Subir el código
+git push -u origin main
+
+// Ejemplo con usuario "eddy123":
+// git remote add origin https://github.com/eddy123/algoritmos-planificacion-disco.git
+// git branch -M main  
+// git push -u origin main

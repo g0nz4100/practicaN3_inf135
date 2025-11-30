@@ -1,0 +1,127 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+
+\geometry{margin=2.5cm}
+
+\title{Cálculo de Almacenamiento para Registros de Población}
+\author{Problema 2 - Sistemas Operativos}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Enunciado del Problema}
+
+Calcular la cantidad de espacio de almacenamiento (en discos) necesarios para almacenar los registros lógicos de la población de Bolivia al 2024.
+
+\subsection{Datos Proporcionados}
+
+\begin{itemize}
+    \item \textbf{Población de Bolivia (2024):} 12,413,871 habitantes
+    \item \textbf{Tamaño del registro lógico:} 330 bytes
+    \item \textbf{Características del disco:}
+    \begin{itemize}
+        \item Bytes por sector: 512
+        \item Sectores por pista: 96
+        \item Pistas por superficie: 110
+        \item Superficies útiles: 8
+    \end{itemize}
+\end{itemize}
+
+\section{Desarrollo de la Solución}
+
+\subsection{Paso 1: Cálculo de la Capacidad por Disco}
+
+La capacidad de almacenamiento de un disco se calcula multiplicando todas sus características:
+
+\begin{align}
+\text{Capacidad del disco} &= \text{Bytes/sector} \times \text{Sectores/pista} \times \text{Pistas/superficie} \times \text{Superficies útiles}\\
+&= 512 \times 96 \times 110 \times 8\\
+&= 43,253,760 \text{ bytes}
+\end{align}
+
+\textbf{Conversiones:}
+\begin{itemize}
+    \item En MB: $\frac{43,253,760}{1024^2} = 41.25$ MB
+    \item En GB: $\frac{43,253,760}{1024^3} = 0.040$ GB
+\end{itemize}
+
+\subsection{Paso 2: Cálculo del Espacio Total Necesario}
+
+El espacio total requerido se obtiene multiplicando la población por el tamaño de cada registro:
+
+\begin{align}
+\text{Espacio total necesario} &= \text{Población} \times \text{Bytes por registro}\\
+&= 12,413,871 \times 330\\
+&= 4,096,577,430 \text{ bytes}
+\end{align}
+
+\textbf{Conversiones:}
+\begin{itemize}
+    \item En MB: $\frac{4,096,577,430}{1024^2} = 3906.80$ MB
+    \item En GB: $\frac{4,096,577,430}{1024^3} = 3.815$ GB
+\end{itemize}
+
+\subsection{Paso 3: Cálculo de Discos Necesarios}
+
+Para determinar la cantidad de discos necesarios, dividimos el espacio total entre la capacidad por disco y aplicamos la función techo:
+
+\begin{align}
+\text{Discos necesarios} &= \left\lceil \frac{\text{Espacio total}}{\text{Capacidad por disco}} \right\rceil\\
+&= \left\lceil \frac{4,096,577,430}{43,253,760} \right\rceil\\
+&= \left\lceil 94.710320 \right\rceil\\
+&= 95 \text{ discos}
+\end{align}
+
+\section{Verificación de Resultados}
+
+\subsection{Análisis de Capacidad}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Concepto} & \textbf{Valor} \\
+\hline
+Discos necesarios & 95 \\
+\hline
+Espacio disponible & 4,109,107,200 bytes \\
+\hline
+Espacio utilizado & 4,096,577,430 bytes \\
+\hline
+Espacio sobrante & 12,529,770 bytes \\
+\hline
+Porcentaje de uso & 99.70\% \\
+\hline
+\end{tabular}
+\caption{Análisis de capacidad de almacenamiento}
+\end{table}
+
+\subsection{Interpretación}
+
+\begin{itemize}
+    \item Se requieren \textbf{95 discos} para almacenar todos los registros de la población boliviana.
+    \item El espacio sobrante es de 11.95 MB, lo que representa un 0.30\% de capacidad no utilizada.
+    \item La eficiencia de uso del almacenamiento es del 99.70\%.
+\end{itemize}
+
+\section{Conclusiones}
+
+\begin{enumerate}
+    \item Para almacenar los registros de 12,413,871 habitantes de Bolivia se necesitan \textbf{95 discos}.
+    \item Cada disco tiene una capacidad de 41.25 MB.
+    \item El espacio total requerido es de 3.815 GB.
+    \item La solución es eficiente con un 99.70\% de utilización del espacio disponible.
+\end{enumerate}
+
+\end{document}
