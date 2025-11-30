@@ -1,0 +1,308 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+
+\geometry{margin=2cm}
+
+\title{Algoritmos de Planificación de Disco}
+\author{Práctica N°3}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Enunciado del Problema}
+
+Consideramos un disco que tiene acceso a las pistas que van desde la 0 hasta la 50. Se debe calcular la longitud media de búsqueda y el tiempo de búsqueda total para cada algoritmo, si el tiempo que se tarda en mover el cabezal de una pista a la siguiente es de 3 ms.
+
+\subsection{Datos del Problema}
+\begin{itemize}
+    \item \textbf{Pistas disponibles:} 0 a 50
+    \item \textbf{Posición inicial del cabezal:} Pista 1
+    \item \textbf{Tiempo entre cilindros:} 3 ms
+    \item \textbf{Peticiones:} 10, 5, 20, 30, 10, 25, 15, 45, 25, 35, 30, 10, 1, 5, 10, 50, 40, 50
+\end{itemize}
+
+\section{Resultados por Algoritmo}
+
+
+\subsection{Tabla Resumen de Resultados}
+
+\begin{longtable}{|l|c|c|c|}
+\hline
+\textbf{Algoritmo} & \textbf{Movimiento Total} & \textbf{Longitud Media} & \textbf{Tiempo Total} \\
+\textbf{} & \textbf{(pistas)} & \textbf{de Búsqueda (pistas)} & \textbf{(ms)} \\
+\hline
+FIFO & 247 & 13.72 & 741 \\
+\hline
+LIFO & 287 & 15.94 & 861 \\
+\hline
+SSTF & 49 & 2.72 & 147 \\
+\hline
+SCAN (subida) & 49 & 2.72 & 147 \\
+\hline
+SCAN (bajada) & 51 & 2.83 & 153 \\
+\hline
+C-SCAN (subida) & 49 & 2.72 & 147 \\
+\hline
+C-SCAN (bajada) & 96 & 5.33 & 288 \\
+\hline
+LOOK (subida) & 49 & 2.72 & 147 \\
+\hline
+LOOK (bajada) & 49 & 2.72 & 147 \\
+\hline
+C-LOOK (subida) & 49 & 2.72 & 147 \\
+\hline
+C-LOOK (bajada) & 94 & 5.22 & 282 \\
+\hline
+
+\end{longtable}
+
+
+\subsection{FIFO}
+
+\textbf{Secuencia de acceso:} 1, 10, 5, 20, 30, 10, 25, 15, 45, 25, 35, 30, 10, 1, 5, 10, 50, 40, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 247 pistas
+    \item Longitud media de búsqueda: $\frac{247}{18} = 13.72$ pistas
+    \item Tiempo total de búsqueda: $247 \times 3 = 741$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fifo.png}
+    \caption{Movimiento del brazo del disco - FIFO}
+    \label{fig:fifo}
+\end{figure}
+
+
+\subsection{LIFO}
+
+\textbf{Secuencia de acceso:} 1, 50, 40, 50, 10, 5, 1, 10, 30, 35, 25, 45, 15, 25, 10, 30, 20, 5, 10
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 287 pistas
+    \item Longitud media de búsqueda: $\frac{287}{18} = 15.94$ pistas
+    \item Tiempo total de búsqueda: $287 \times 3 = 861$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{lifo.png}
+    \caption{Movimiento del brazo del disco - LIFO}
+    \label{fig:lifo}
+\end{figure}
+
+
+\subsection{SSTF}
+
+\textbf{Secuencia de acceso:} 1, 1, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 49 pistas
+    \item Longitud media de búsqueda: $\frac{49}{18} = 2.72$ pistas
+    \item Tiempo total de búsqueda: $49 \times 3 = 147$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{sstf.png}
+    \caption{Movimiento del brazo del disco - SSTF}
+    \label{fig:sstf}
+\end{figure}
+
+
+\subsection{SCAN (subida)}
+
+\textbf{Secuencia de acceso:} 1, 1, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 49 pistas
+    \item Longitud media de búsqueda: $\frac{49}{18} = 2.72$ pistas
+    \item Tiempo total de búsqueda: $49 \times 3 = 147$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{scan_subida.png}
+    \caption{Movimiento del brazo del disco - SCAN (subida)}
+    \label{fig:scan_subida}
+\end{figure}
+
+
+\subsection{SCAN (bajada)}
+
+\textbf{Secuencia de acceso:} 1, 1, 0, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 51 pistas
+    \item Longitud media de búsqueda: $\frac{51}{18} = 2.83$ pistas
+    \item Tiempo total de búsqueda: $51 \times 3 = 153$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{scan_bajada.png}
+    \caption{Movimiento del brazo del disco - SCAN (bajada)}
+    \label{fig:scan_bajada}
+\end{figure}
+
+
+\subsection{C-SCAN (subida)}
+
+\textbf{Secuencia de acceso:} 1, 1, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 49 pistas
+    \item Longitud media de búsqueda: $\frac{49}{18} = 2.72$ pistas
+    \item Tiempo total de búsqueda: $49 \times 3 = 147$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{c-scan_subida.png}
+    \caption{Movimiento del brazo del disco - C-SCAN (subida)}
+    \label{fig:c-scan_subida}
+\end{figure}
+
+
+\subsection{C-SCAN (bajada)}
+
+\textbf{Secuencia de acceso:} 1, 1, 0, 50, 50, 50, 45, 40, 35, 30, 30, 25, 25, 20, 15, 10, 10, 10, 10, 5, 5
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 96 pistas
+    \item Longitud media de búsqueda: $\frac{96}{18} = 5.33$ pistas
+    \item Tiempo total de búsqueda: $96 \times 3 = 288$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{c-scan_bajada.png}
+    \caption{Movimiento del brazo del disco - C-SCAN (bajada)}
+    \label{fig:c-scan_bajada}
+\end{figure}
+
+
+\subsection{LOOK (subida)}
+
+\textbf{Secuencia de acceso:} 1, 1, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 49 pistas
+    \item Longitud media de búsqueda: $\frac{49}{18} = 2.72$ pistas
+    \item Tiempo total de búsqueda: $49 \times 3 = 147$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{look_subida.png}
+    \caption{Movimiento del brazo del disco - LOOK (subida)}
+    \label{fig:look_subida}
+\end{figure}
+
+
+\subsection{LOOK (bajada)}
+
+\textbf{Secuencia de acceso:} 1, 1, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 49 pistas
+    \item Longitud media de búsqueda: $\frac{49}{18} = 2.72$ pistas
+    \item Tiempo total de búsqueda: $49 \times 3 = 147$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{look_bajada.png}
+    \caption{Movimiento del brazo del disco - LOOK (bajada)}
+    \label{fig:look_bajada}
+\end{figure}
+
+
+\subsection{C-LOOK (subida)}
+
+\textbf{Secuencia de acceso:} 1, 1, 5, 5, 10, 10, 10, 10, 15, 20, 25, 25, 30, 30, 35, 40, 45, 50, 50
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 49 pistas
+    \item Longitud media de búsqueda: $\frac{49}{18} = 2.72$ pistas
+    \item Tiempo total de búsqueda: $49 \times 3 = 147$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{c-look_subida.png}
+    \caption{Movimiento del brazo del disco - C-LOOK (subida)}
+    \label{fig:c-look_subida}
+\end{figure}
+
+
+\subsection{C-LOOK (bajada)}
+
+\textbf{Secuencia de acceso:} 1, 1, 50, 50, 45, 40, 35, 30, 30, 25, 25, 20, 15, 10, 10, 10, 10, 5, 5
+
+\textbf{Cálculos:}
+\begin{itemize}
+    \item Movimiento total: 94 pistas
+    \item Longitud media de búsqueda: $\frac{94}{18} = 5.22$ pistas
+    \item Tiempo total de búsqueda: $94 \times 3 = 282$ ms
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{c-look_bajada.png}
+    \caption{Movimiento del brazo del disco - C-LOOK (bajada)}
+    \label{fig:c-look_bajada}
+\end{figure}
+
+
+\section{Análisis Comparativo}
+
+\subsection{Mejor Rendimiento}
+
+El algoritmo con mejor rendimiento es \textbf{SSTF} con un movimiento total de 49 pistas y un tiempo total de 147 ms.
+
+El algoritmo con peor rendimiento es \textbf{LIFO} con un movimiento total de 287 pistas y un tiempo total de 861 ms.
+
+\subsection{Observaciones}
+\begin{itemize}
+    \item Los algoritmos SCAN y LOOK tienden a ser más eficientes que FIFO y LIFO
+    \item C-SCAN y C-LOOK proporcionan tiempos de respuesta más uniformes
+    \item SSTF puede sufrir de inanición pero es eficiente en términos de movimiento total
+\end{itemize}
+
+\section{Conclusiones}
+
+Los algoritmos de planificación de disco muestran diferentes comportamientos según el patrón de peticiones. En este caso particular:
+
+\begin{enumerate}
+    \item Los algoritmos basados en elevador (SCAN, LOOK) muestran un buen balance entre eficiencia y equidad
+    \item SSTF ofrece el menor movimiento total pero puede causar inanición
+    \item FIFO y LIFO son simples pero no optimizan el movimiento del cabezal
+    \item Los algoritmos circulares (C-SCAN, C-LOOK) proporcionan tiempos de respuesta más predecibles
+\end{enumerate}
+
+\end{document}
